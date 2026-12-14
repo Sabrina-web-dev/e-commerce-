@@ -1,0 +1,27 @@
+databases:
+  - name: booknest-postgres
+    databaseName: booknest_db
+    user: booknest_user
+    plan: free
+
+services:
+  - type: web
+    name: booknest-ecommerce
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run db:init
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: booknest-postgres
+          property: connectionString
