@@ -1,6 +1,8 @@
 # BookNest — Full-Stack Online Bookstore E-Commerce Platform
 
 **Module:** Web Development (`UDE5007CM`) — Coventry University Group Coursework  
+**Live Deployment:** https://booknest-ecommerce.onrender.com  
+**Repository:** https://github.com/Sabrina-web-dev/e-commerce-  
 **Stack:** Node.js, Express.js, PostgreSQL, Bootstrap 5, Vanilla ES6 JavaScript
 
 BookNest is a complete full-stack online bookstore application featuring a responsive Bootstrap 5 storefront, RESTful JSON APIs, JWT authentication with role-based access control (`customer` and `admin`), transactional PostgreSQL order processing, reader reviews, an audio synopsis previewer, and an admin analytics & inventory console.
@@ -75,6 +77,8 @@ npm start
 ```
 
 ## Documentation Links
+- [Technical Report (UDE5007CM)](docs/TECHNICAL_REPORT.md)
+- [Viva, Live Demo & Screenshot Guide](docs/VIVA_AND_DEMO_GUIDE.md)
 - [Entity-Relationship Diagram & 3NF Schema](docs/ER_DIAGRAM.md)
 - [RESTful API Documentation](docs/API_DOCUMENTATION.md)
 - [Installation & Cloud Deployment Guide](docs/INSTALLATION_GUIDE.md)
