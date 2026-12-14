@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookNest — Online Bookstore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-booknest sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/index.html">
+                <i class="bi bi-book-half text-warning fs-4"></i>
+                <span class="brand-serif">BookNest</span>
+            </a>
+            <div class="d-flex align-items-center gap-2 order-lg-2 ms-auto ms-lg-3">
+                <button
+                    id="openCartBtn"
+                    type="button"
+                    class="btn btn-outline-warning btn-sm position-relative"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#cartOffcanvas"
+                    aria-controls="cartOffcanvas"
+                >
+                    <i class="bi bi-bag-fill me-1"></i>Basket
+                    <span id="cartBadgeCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                </button>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="collapse navbar-collapse order-lg-1" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/index.html">Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#catalogSection">Browse Genres</a>
+                    </li>
+                </ul>
+                <ul id="navAuthSlot" class="navbar-nav align-items-lg-center gap-lg-2"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner py-5">
+        <div class="container py-2">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge text-bg-warning mb-3 px-3 py-2 fw-semibold">
+                        <i class="bi bi-stars me-1"></i>Curated Academic &amp; General Bookstore
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">Discover Books That Shape How You Build &amp; Think</h1>
+                    <p class="lead text-white-50 mb-4">
+                        Explore software craftsmanship, classics, economics, science, and personal mastery with live stock tracking, verified reader reviews, and audio synopsis previews.
+                    </p>
+                    <a href="#catalogSection" class="btn btn-amber btn-lg px-4">
+                        <i class="bi bi-compass me-2"></i>Explore Catalog
+                    </a>
+                </div>
+                <div class="col-lg-5">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="hero-stat-pill">
+                                <div class="small text-white-50">Available Titles</div>
+                                <div id="heroBookCount" class="fs-2 fw-bold text-warning">12+</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="hero-stat-pill">
+                                <div class="small text-white-50">Curated Genres</div>
+                                <div id="heroCategoryCount" class="fs-2 fw-bold text-warning">6</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="hero-stat-pill d-flex align-items-center gap-3">
+                                <i class="bi bi-shield-check fs-2 text-warning"></i>
+                                <div>
+                                    <div class="fw-semibold">Secure Full-Stack Architecture</div>
+                                    <div class="small text-white-50">JWT Authentication, PostgreSQL Transactions &amp; RESTful API</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Catalog Section -->
+    <main id="catalogSection" class="container my-5">
+        <!-- Search & Filters -->
+        <section class="filter-panel p-3 p-md-4 mb-4 shadow-sm" aria-label="Catalog filters">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    <label for="searchInput" class="form-label fw-semibold small text-muted mb-1">Search Books</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input id="searchInput" type="search" class="form-control" placeholder="Title, author, or ISBN...">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="categoryFilter" class="form-label fw-semibold small text-muted mb-1">Category</label>
+                    <select id="categoryFilter" class="form-select">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="sortFilter" class="form-label fw-semibold small text-muted mb-1">Sort By</label>
+                    <select id="sortFilter" class="form-select">
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                        <option value="title">Title (A–Z)</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2 d-flex flex-column gap-2">
+                    <div class="form-check form-switch mb-0">
+                        <input id="inStockToggle" class="form-check-input" type="checkbox">
+                        <label class="form-check-label small fw-semibold" for="inStockToggle">In Stock Only</label>
+                    </div>
+                    <button id="resetFiltersBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Book Catalog</h2>
+            <span id="resultsCountLabel" class="text-muted small">Loading books...</span>
+        </div>
+
+        <!-- Book Grid -->
+        <div id="booksGrid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4"></div>
+
+        <!-- Empty State -->
+        <div id="emptyCatalogState" class="text-center py-5 d-none">
+            <i class="bi bi-journal-x display-4 text-muted"></i>
+            <h3 class="h5 mt-3">No books matched your filters</h3>
+            <p class="text-muted">Try adjusting your search keywords or resetting the category filter.</p>
+        </div>
+    </main>
+
+    <!-- Book Details & Reviews Modal -->
+    <div class="modal fade" id="bookDetailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="detailTitle" class="modal-title h5 fw-bold">Book Details</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <img id="detailCover" src="" alt="Book Cover" class="book-cover-modal shadow-sm">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <span id="detailCategory" class="badge text-bg-secondary"></span>
+                                <span id="detailStockBadge" class="badge"></span>
+                            </div>
+                            <p class="text-muted mb-1">by <strong id="detailAuthor"></strong></p>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span id="detailStars" class="rating-stars"></span>
+                                <span id="detailRatingText" class="small text-muted"></span>
+                            </div>
+                            <p id="detailDescription" class="mb-3"></p>
+                            <div class="row g-2 small text-muted mb-3">
+                                <div class="col-6"><strong>ISBN:</strong> <span id="detailIsbn"></span></div>
+                                <div class="col-6"><strong>Published:</strong> <span id="detailYear"></span></div>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span id="detailPrice" class="fs-4 fw-bold text-dark me-2"></span>
+                                <button id="detailAddToCartBtn" type="button" class="btn btn-amber">
+                                    <i class="bi bi-bag-plus me-1"></i>Add to Basket
+                                </button>
+                                <button id="audioPreviewBtn" type="button" class="btn btn-outline-secondary">
+                                    <i class="bi bi-volume-up me-1"></i>Listen to Audio Preview
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Reviews Section -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h6 fw-bold mb-0">Reader Reviews</h3>
+                    </div>
+                    <div id="reviewsList" class="vstack gap-2 mb-4"></div>
+
+                    <!-- Review Form -->
+                    <div id="reviewFormWrapper" class="card bg-light border-0 p-3">
+                        <h4 id="reviewFormHeading" class="h6 fw-bold mb-2">Write a Review</h4>
+                        <div id="reviewLoginPrompt" class="small text-muted d-none">
+                            Please <a href="/login.html">sign in</a> to share a review for this book.
+                        </div>
+                        <form id="reviewForm" class="needs-validation" novalidate>
+                            <input type="hidden" id="editingReviewId" value="">
+                            <div class="row g-2">
+                                <div class="col-sm-4">
+                                    <label for="reviewRating" class="form-label small fw-semibold">Rating</label>
+                                    <select id="reviewRating" class="form-select form-select-sm" required>
+                                        <option value="5">5 — Excellent</option>
+                                        <option value="4">4 — Very Good</option>
+                                        <option value="3">3 — Good</option>
+                                        <option value="2">2 — Fair</option>
+                                        <option value="1">1 — Poor</option>
+                                    </select>
+                                </div>
+                                <div class="col-sm-8">
+                                    <label for="reviewComment" class="form-label small fw-semibold">Comment (min 5 chars)</label>
+                                    <textarea id="reviewComment" class="form-control form-control-sm" rows="2" minlength="5" maxlength="1000" required placeholder="Share your thoughts about this book..."></textarea>
+                                    <div class="invalid-feedback">Please write at least 5 characters.</div>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-2">
+                                <button id="submitReviewBtn" type="submit" class="btn btn-navy btn-sm">Submit Review</button>
+                                <button id="cancelEditReviewBtn" type="button" class="btn btn-outline-secondary btn-sm d-none">Cancel Edit</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h2 class="offcanvas-title h5 fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-bag me-2 text-warning"></i>Your Basket
+            </h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="vstack gap-3 flex-grow-1 overflow-auto"></div>
+            <div id="cartEmptyState" class="text-center my-auto text-muted d-none">
+                <i class="bi bi-bag-x display-5"></i>
+                <p class="mt-2 mb-0">Your basket is empty.</p>
+            </div>
+            <div class="border-top pt-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-semibold">Subtotal</span>
+                    <span id="cartSubtotal" class="fs-5 fw-bold">£0.00</span>
+                </div>
+                <button id="proceedCheckoutBtn" type="button" class="btn btn-amber w-100">
+                    <i class="bi bi-credit-card me-1"></i>Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="checkoutModalLabel">Complete Your Order</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="checkoutForm" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <div id="checkoutAlert" class="alert alert-danger d-none" role="alert"></div>
+                        <div class="mb-3">
+                            <label for="checkoutAddress" class="form-label fw-semibold">Shipping Address</label>
+                            <textarea id="checkoutAddress" class="form-control" rows="2" minlength="5" required placeholder="House number, street, city, postcode..."></textarea>
+                            <div class="invalid-feedback">Please enter a valid shipping address (at least 5 characters).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="checkoutPaymentMethod" class="form-label fw-semibold">Payment Method (Simulated)</label>
+                            <select id="checkoutPaymentMethod" class="form-select" required>
+                                <option value="card_simulated">Debit / Credit Card (Simulated)</option>
+                                <option value="paypal_simulated">PayPal Express (Simulated)</option>
+                                <option value="cash_on_delivery">Cash on Delivery</option>
+                            </select>
+                        </div>
+                        <div id="cardFieldsGroup" class="border rounded p-3 bg-light mb-3">
+                            <div class="small text-muted mb-2"><i class="bi bi-lock-fill me-1"></i>Demo payment simulation — no real card is charged.</div>
+                            <div class="mb-2">
+                                <label for="simCardNumber" class="form-label small fw-semibold">Card Number (16 digits)</label>
+                                <input id="simCardNumber" type="text" class="form-control form-control-sm" pattern="[0-9\s]{16,19}" value="4242 4242 4242 4242" required>
+                                <div class="invalid-feedback">Enter a 16-digit simulated card number.</div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label for="simCardExpiry" class="form-label small fw-semibold">Expiry (MM/YY)</label>
+                                    <input id="simCardExpiry" type="text" class="form-control form-control-sm" pattern="(0[1-9]|1[0-2])\/\d{2}" value="12/28" required>
+                                    <div class="invalid-feedback">Use MM/YY format.</div>
+                                </div>
+                                <div class="col-6">
+                                    <label for="simCardCvv" class="form-label small fw-semibold">CVV</label>
+                                    <input id="simCardCvv" type="text" class="form-control form-control-sm" pattern="\d{3}" value="123" required>
+                                    <div class="invalid-feedback">Enter 3 digits.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center bg-light p-2 rounded">
+                            <span class="fw-semibold">Order Total:</span>
+                            <span id="checkoutTotalDisplay" class="fs-5 fw-bold text-dark">£0.00</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button id="placeOrderSubmitBtn" type="submit" class="btn btn-amber">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-booknest py-4 mt-5">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+            <div><strong class="text-white">BookNest Online Bookstore</strong> — UDE5007CM Web Development Coursework</div>
+            <div>Built with Node.js, Express, PostgreSQL &amp; Bootstrap 5</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/store.js"></script>
+</body>
+</html>

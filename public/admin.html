@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — BookNest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-booknest sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/index.html">
+                <i class="bi bi-book-half text-warning fs-4"></i>
+                <span class="brand-serif">BookNest</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/index.html">Storefront</a></li>
+                </ul>
+                <ul id="navAuthSlot" class="navbar-nav align-items-lg-center gap-lg-2"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Admin Inventory &amp; Orders Console</h1>
+                <p class="text-muted small mb-0">Manage book catalog, categories, customer orders, and sales metrics.</p>
+            </div>
+            <button id="openAddBookBtn" type="button" class="btn btn-amber btn-sm">
+                <i class="bi bi-plus-circle me-1"></i>Add New Book
+            </button>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card p-3 shadow-sm">
+                    <div class="small text-muted">Total Revenue</div>
+                    <div id="kpiRevenue" class="fs-4 fw-bold text-success">£0.00</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card p-3 shadow-sm">
+                    <div class="small text-muted">Total Orders</div>
+                    <div id="kpiOrders" class="fs-4 fw-bold">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card p-3 shadow-sm">
+                    <div class="small text-muted">Catalog Books</div>
+                    <div id="kpiBooks" class="fs-4 fw-bold">0</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="kpi-card p-3 shadow-sm">
+                    <div class="small text-muted">Low Stock Alerts (&le;5)</div>
+                    <div id="kpiLowStock" class="fs-4 fw-bold text-danger">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Revenue Chart -->
+        <section class="card border shadow-sm p-3 p-md-4 mb-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-bar-chart-fill me-2 text-warning"></i>Category Revenue &amp; Inventory Overview</h2>
+                <span class="small text-muted">Non-cancelled orders</span>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryChart" aria-label="Category revenue bar chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Management Tabs -->
+        <ul class="nav nav-tabs mb-3" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-semibold" id="books-tab" data-bs-toggle="tab" data-bs-target="#booksPane" type="button" role="tab">Books</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-semibold" id="categories-tab" data-bs-toggle="tab" data-bs-target="#categoriesPane" type="button" role="tab">Categories</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-semibold" id="orders-tab" data-bs-toggle="tab" data-bs-target="#ordersPane" type="button" role="tab">Orders</button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Books Tab -->
+            <div class="tab-pane fade show active" id="booksPane" role="tabpanel">
+                <div class="card border shadow-sm p-3 bg-white">
+                    <div class="row g-2 mb-3 align-items-center">
+                        <div class="col-md-5">
+                            <input id="adminBookSearch" type="search" class="form-control form-control-sm" placeholder="Filter books by title, author, or ISBN...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminBooksTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Tab -->
+            <div class="tab-pane fade" id="categoriesPane" role="tabpanel">
+                <div class="card border shadow-sm p-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h6 fw-bold mb-0">Book Categories</h3>
+                        <button id="openAddCategoryBtn" type="button" class="btn btn-navy btn-sm">
+                            <i class="bi bi-plus-lg me-1"></i>New Category
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Slug</th>
+                                    <th>Books</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminCategoriesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-pane fade" id="ordersPane" role="tabpanel">
+                <div class="card border shadow-sm p-3 bg-white">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Order</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrdersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Book Add/Edit Modal -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="bookModalLabel">Add Book</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="bookForm" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="bookIdField" value="">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="bookTitleField" class="form-label small fw-semibold">Title</label>
+                                <input id="bookTitleField" type="text" class="form-control" minlength="2" maxlength="200" required>
+                                <div class="invalid-feedback">Title must be at least 2 characters.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bookCategoryField" class="form-label small fw-semibold">Category</label>
+                                <select id="bookCategoryField" class="form-select" required></select>
+                                <div class="invalid-feedback">Select a category.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="bookAuthorField" class="form-label small fw-semibold">Author</label>
+                                <input id="bookAuthorField" type="text" class="form-control" minlength="2" maxlength="150" required>
+                                <div class="invalid-feedback">Author is required.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="bookIsbnField" class="form-label small fw-semibold">ISBN</label>
+                                <input id="bookIsbnField" type="text" class="form-control" minlength="10" maxlength="20" required>
+                                <div class="invalid-feedback">ISBN must be 10–20 characters.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bookPriceField" class="form-label small fw-semibold">Price (£)</label>
+                                <input id="bookPriceField" type="number" step="0.01" min="0" class="form-control" required>
+                                <div class="invalid-feedback">Enter a valid non-negative price.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bookStockField" class="form-label small fw-semibold">Stock Quantity</label>
+                                <input id="bookStockField" type="number" min="0" class="form-control" required>
+                                <div class="invalid-feedback">Enter a valid stock integer.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="bookYearField" class="form-label small fw-semibold">Published Year</label>
+                                <input id="bookYearField" type="number" min="1450" max="2100" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label for="bookImageField" class="form-label small fw-semibold">Cover Image URL (Optional)</label>
+                                <input id="bookImageField" type="url" class="form-control" placeholder="https://covers.openlibrary.org/b/isbn/...">
+                                <div class="invalid-feedback">Provide a valid HTTP/HTTPS URL or leave blank.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="bookDescField" class="form-label small fw-semibold">Description</label>
+                                <textarea id="bookDescField" class="form-control" rows="3" minlength="10" maxlength="3000" required></textarea>
+                                <div class="invalid-feedback">Description must be at least 10 characters.</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-amber">Save Book</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Add/Edit Modal -->
+    <div class="modal fade" id="categoryModal" tabindex="-1" aria-labelledby="categoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="categoryModalLabel">Add Category</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="categoryForm" class="needs-validation" novalidate>
+                    <div class="modal-body">
+                        <input type="hidden" id="catIdField" value="">
+                        <div class="mb-3">
+                            <label for="catNameField" class="form-label small fw-semibold">Category Name</label>
+                            <input id="catNameField" type="text" class="form-control" minlength="2" maxlength="80" required>
+                            <div class="invalid-feedback">Name must be between 2 and 80 characters.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="catSlugField" class="form-label small fw-semibold">Slug (Optional — auto-generated)</label>
+                            <input id="catSlugField" type="text" class="form-control" pattern="[a-z0-9-]*" placeholder="e.g., cloud-computing">
+                            <div class="invalid-feedback">Use lowercase letters, numbers, and hyphens only.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="catDescField" class="form-label small fw-semibold">Description</label>
+                            <textarea id="catDescField" class="form-control" rows="2" maxlength="500"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-navy">Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-booknest py-3 text-center small mt-5">
+        <div class="container">BookNest Admin Console — UDE5007CM Web Development</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
